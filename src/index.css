@@ -596,3 +596,294 @@ button[type="submit"]:hover {
     opacity: 0; 
   }
 }
+
+/* --- СТИЛИ ДЛЯ СОРТИРОВКИ --- */
+.sort-select {
+  padding: 14px 20px;
+  border-radius: 50px;
+  border: none;
+  background: var(--bg-panel);
+  backdrop-filter: blur(10px);
+  color: var(--text-main);
+  font-size: 16px;
+  font-family: 'Nunito', sans-serif;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1), inset 0 0 0 1px rgba(255,255,255,0.2);
+  cursor: pointer;
+  outline: none;
+  transition: all 0.3s ease;
+  /* Убираем стандартную стрелку браузера и рисуем свою */
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23ffffff%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+  background-repeat: no-repeat;
+  background-position: right 15px center;
+  background-size: 12px;
+  padding-right: 40px;
+}
+
+.sort-select:hover, .sort-select:focus {
+  background-color: var(--bg-panel-hover);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1), inset 0 0 0 2px var(--accent-light);
+}
+
+/* Чтобы выпадающий список (option) не был белым на белом */
+.sort-select option {
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+/* Адаптив: на мобилках селект будет на всю ширину */
+@media (max-width: 700px) {
+  .sort-select {
+    width: 100%;
+  }
+}
+/* --- МОЩНЫЙ ФЕЙЕРВЕРК --- */
+.fireworks-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 9999; 
+  pointer-events: none; 
+  overflow: hidden;
+}
+
+.burst-point {
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+
+/* Вспышка в центре взрыва */
+.firework-flash {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100px;
+  height: 100px;
+  background: radial-gradient(circle, rgba(255,255,255,1) 0%, rgba(255,255,255,0) 70%);
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  animation: flashAnim 1s ease-out forwards;
+  opacity: 0;
+}
+
+@keyframes flashAnim {
+  0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+  10% { transform: translate(-50%, -50%) scale(2); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(3); opacity: 0; }
+}
+
+/* Сами частицы */
+.firework-particle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  /* Замедлили анимацию до 2.5 секунд */
+  animation: explode 2.5s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+}
+
+@keyframes explode {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  70% {
+    opacity: 1; /* Долго держим яркость */
+  }
+  100% {
+    /* Частицы разлетаются очень далеко и плавно исчезают */
+    transform: translate(var(--tx), var(--ty)) scale(0);
+    opacity: 0;
+  }
+}
+
+/* --- РАДУЖНАЯ ПОСЫПКА (За курсором) --- */
+.sprinkles-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none; /* Не мешает кликам */
+  z-index: 9998; /* Поверх интерфейса, но под фейерверком */
+  overflow: hidden;
+}
+
+.sprinkle {
+  position: absolute;
+  /* Центрируем частицу относительно курсора */
+  transform-origin: center;
+  animation: fadeSprinkle 1.5s ease-out forwards;
+}
+
+@keyframes fadeSprinkle {
+  0% {
+    opacity: 1;
+    transform: scale(1) translateY(0); /* Начинаем падать вниз */
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.5) translateY(30px); /* Падают вниз и исчезают */
+  }
+}
+
+/* --- НАРВАЛ С КРЫЛЫШКАМИ --- */
+.narwhal-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  margin: 20px auto 40px;
+  width: 300px;
+  height: 300px;
+  /* Анимация плавного парения */
+  animation: floatNarwhal 4s ease-in-out infinite;
+}
+
+.narwhal-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible; /* Чтобы свечение рога не обрезалось */
+  filter: drop-shadow(0 10px 20px rgba(214, 65, 97, 0.2));
+}
+
+/* Пульсация рога */
+.narwhal-svg path[filter="url(#glow)"] {
+  animation: hornPulse 2s infinite alternate;
+}
+
+@keyframes hornPulse {
+  0% { filter: drop-shadow(0 0 5px #ffd700); }
+  100% { filter: drop-shadow(0 0 20px #ffd700) drop-shadow(0 0 30px #ffb300); }
+}
+
+/* Парение нарвала */
+@keyframes floatNarwhal {
+  0% { transform: translateY(0px) rotate(-2deg); }
+  50% { transform: translateY(-15px) rotate(2deg); }
+  100% { transform: translateY(0px) rotate(-2deg); }
+}
+
+/* Звездочки вокруг нарвала */
+.narwhal-star {
+  position: absolute;
+  color: #ffd700;
+  font-size: 24px;
+  animation: twinkle 1.5s infinite alternate;
+  text-shadow: 0 0 10px #ffd700;
+}
+
+.narwhal-star.s1 { top: 20px; left: 20px; animation-delay: 0s; }
+.narwhal-star.s2 { top: 40px; right: 10px; font-size: 16px; color: #bae1ff; text-shadow: 0 0 10px #bae1ff; animation-delay: 0.5s; }
+.narwhal-star.s3 { bottom: 30px; right: 30px; font-size: 20px; color: #ffb3ba; text-shadow: 0 0 10px #ffb3ba; animation-delay: 1s; }
+
+@keyframes twinkle {
+  0% { opacity: 0.3; transform: scale(0.8); }
+  100% { opacity: 1; transform: scale(1.2) rotate(15deg); }
+}
+
+/* --- ПУСТОЕ СОСТОЯНИЕ (Когда нет задач) --- */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  margin-top: 30px;
+  animation: fadeIn 0.5s ease-out;
+}
+
+.empty-state p {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-top: 20px;
+  text-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  max-width: 400px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- РАДУЖНЫЙ ЦВЕТОК (ПРОГРЕСС) --- */
+.header-with-flower {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.header-with-flower h1 {
+  margin-bottom: 0;
+}
+
+/* Контейнер для цветка */
+.flower-container {
+  position: relative;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: transform 0.3s ease;
+}
+
+/* Сердцевина цветка */
+.flower-center {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: radial-gradient(circle, #fff9c4, #ffd700);
+  border-radius: 50%;
+  z-index: 10;
+  box-shadow: 0 0 10px rgba(255, 215, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 10px;
+}
+
+/* Лепестки */
+.petal {
+  position: absolute;
+  width: 18px;
+  height: 28px;
+  /* Красивая форма лепестка (закругленный сверху, острый снизу) */
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  background-color: var(--color);
+  
+  /* Позиционируем лепесток так, чтобы его низ был в центре цветка */
+  transform-origin: bottom center;
+  bottom: 50%;
+  left: calc(50% - 9px); /* Центрируем по горизонтали (18px / 2) */
+  
+  /* Поворачиваем на нужный угол и отодвигаем от центра */
+  transform: rotate(var(--angle)) translateY(-12px);
+  
+  /* По умолчанию лепестки полупрозрачные (как бутоны) */
+  opacity: 0.3;
+  filter: grayscale(80%);
+  transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Выполненный лепесток (расцветает) */
+.petal.completed {
+  opacity: 1;
+  filter: grayscale(0%);
+  /* Немного увеличиваем и сдвигаем дальше от центра */
+  transform: rotate(var(--angle)) translateY(-16px) scale(1.1);
+  box-shadow: 0 0 8px var(--color);
+}
+
+/* Анимация легкого покачивания для всего цветка, когда все выполнено */
+/* Мы можем добавить класс, если все задачи выполнены, но пока оставим просто ховер */
+.flower-container:hover {
+  transform: scale(1.1) rotate(5deg);
+}
