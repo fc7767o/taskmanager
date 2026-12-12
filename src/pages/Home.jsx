@@ -37,29 +37,29 @@ function Home() {
         return b.id - a.id; 
     });
 
-    // 3. Данные для цветка (используем только видимые задачи)
+    // 3. Данные для цветка
     const visibleTasks = tasks.filter(task => !hidden.includes(task.id));
     const totalCount = visibleTasks.length;
     const allCompleted = totalCount > 0 && visibleTasks.every(task => task.completed);
 
-    // Вычисляем угол для каждого лепестка. Если задач нет, ставим 0.
+    
     const angleStep = totalCount > 0 ? 360 / totalCount : 0;
     
-    // Палитра пастельных цветов для лепестков (по кругу)
+    
     const petalColors = ['#ffb3ba', '#ffdfba', '#ffffba', '#baffc9', '#bae1ff', '#e0bbff'];
 
     return (
         <main className="container">
             <Fireworks show={allCompleted} />
 
-            {/* Заголовок с радужным цветком */}
+           
             <div className="header-with-flower">
                 <h1>Мои задачи</h1>
                 
                 <div className="flower-container">
-                    {/* Генерируем лепестки на основе задач */}
+                  
                     {visibleTasks.map((task, index) => {
-                        // Выбираем цвет по кругу
+                        
                         const color = petalColors[index % petalColors.length];
                         
                         return (

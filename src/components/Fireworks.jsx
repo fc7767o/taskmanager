@@ -9,12 +9,12 @@ export default function Fireworks({ show }) {
             return;
         }
 
-        // 6 залпов, взрываются ОДНОВРЕМЕННО
+        
         const newBursts = Array.from({ length: 6 }).map((_, burstIndex) => {
             const x = Math.random() * 80 + 10; 
             const y = Math.random() * 60 + 20;
             
-            const delay = 0; // <--- ВОТ ЗДЕСЬ УБРАЛИ ЗАДЕРЖКУ
+            const delay = 0; 
 
             const particles = Array.from({ length: 60 }).map((_, pIndex) => {
                 const angle = Math.random() * Math.PI * 2;
